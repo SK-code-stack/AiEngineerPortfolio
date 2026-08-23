@@ -143,15 +143,15 @@ export function ProjectCard({ project, layout = "horizontal" }: { project: Proje
       <div 
         className={`${
           layout === "vertical"
-            ? "w-full border-b border-border bg-surface-2 min-h-[200px] sm:min-h-[240px] relative"
+            ? "w-full border-b border-border bg-surface-2 aspect-[16/10] relative"
             : "lg:col-span-5 border-b lg:border-b-0 lg:border-r border-border bg-surface-2 min-h-[180px] relative"
         } ${
           project.image 
-            ? "overflow-hidden" 
-            : "p-8 flex items-center justify-center"
-        }`}
+            ? "p-4 sm:p-5" 
+            : "p-8"
+        } flex items-center justify-center overflow-hidden`}
       >
-        <div className={project.image ? " absolute inset-0 w-full h-full" : "relative w-full max-w-[240px] max-h-[140px]"}>
+        <div className={project.image ? "relative w-full h-full" : "relative w-full max-w-[240px] h-[140px]"}>
           <ProjectDiagram
             type={project.type || "dashboard"}
             svgString={project.diagram_svg}
