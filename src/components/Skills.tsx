@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { SkillCategory } from "@/data/api";
+import ScrollReveal from "@/components/ScrollReveal";
 
 export default function Skills() {
   const [categories, setCategories] = useState<SkillCategory[]>([]);
@@ -59,24 +60,26 @@ export default function Skills() {
     <section id="skills" className="py-24 w-full bg-bg border-t border-border">
       <div className="max-w-[1280px] mx-auto px-6 w-full">
         {/* Section Label */}
-        <div className="mb-4">
-          <span className="font-mono text-xs font-semibold uppercase tracking-wider text-accent">
-            {'// Technical skills'}
-          </span>
-        </div>
+        <ScrollReveal direction="up" delay={0}>
+          <div className="mb-4">
+            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-accent">
+              {'// Technical skills'}
+            </span>
+          </div>
 
-        {/* Section Heading */}
-        <h2 className="font-display text-4xl sm:text-5xl font-black text-text tracking-tight uppercase mb-12">
-          Technical Toolbox
-        </h2>
+          {/* Section Heading */}
+          <h2 className="font-display text-4xl sm:text-5xl font-black text-text tracking-tight uppercase mb-12">
+            Technical Toolbox
+          </h2>
+        </ScrollReveal>
 
         {/* Skills Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {categoriesToRender.map((category, idx) => (
-            <div
-              key={idx}
-              className="bg-surface border border-border rounded-2xl p-6 sm:p-8 hover:border-border-strong hover:shadow-lg transition-all duration-300 group"
-            >
+            <ScrollReveal key={idx} direction="up" delay={idx * 100}>
+              <div
+                className="bg-surface border border-border rounded-2xl p-6 sm:p-8 hover:border-border-strong hover:shadow-lg transition-all duration-300 group h-full"
+              >
               {/* Header */}
               <div className="flex items-center space-x-3 mb-6">
                 <div className="w-9 h-9 rounded-lg bg-accent-soft flex items-center justify-center">
@@ -98,7 +101,8 @@ export default function Skills() {
                   </li>
                 ))}
               </ul>
-            </div>
+              </div>
+            </ScrollReveal>
           ))}
         </div>
       </div>

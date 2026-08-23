@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Project } from "@/data/projects";
 import { ProjectData } from "@/data/api";
+import ScrollReveal from "@/components/ScrollReveal";
 
 // Helper to render responsive diagrams per project type
 export function ProjectDiagram({ type, svgString, imageUrl }: { type: Project["type"]; svgString?: string; imageUrl?: string | null }) {
@@ -209,17 +210,21 @@ export default function Projects() {
   return (
     <section id="work" className="py-24 w-full bg-surface-2 border-t border-border">
       <div className="max-w-[1280px] mx-auto px-6 w-full">
-        <div className="mb-4">
-          <span className="font-mono text-xs font-semibold uppercase tracking-wider text-accent">
-            {'// Recent projects'}
-          </span>
-        </div>
-        <h2 className="font-display text-4xl sm:text-5xl font-black text-text tracking-tight uppercase mb-12">
-          Engineered Work
-        </h2>
+        <ScrollReveal direction="up" delay={0}>
+          <div className="mb-4">
+            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-accent">
+              {'// Recent projects'}
+            </span>
+          </div>
+          <h2 className="font-display text-4xl sm:text-5xl font-black text-text tracking-tight uppercase mb-12">
+            Engineered Work
+          </h2>
+        </ScrollReveal>
         <div className="space-y-10 mb-16">
-          {projects.map((project) => (
-            <ProjectCard key={project.id} project={project} />
+          {projects.map((project, idx) => (
+            <ScrollReveal key={project.id} direction="up" delay={idx * 80}>
+              <ProjectCard project={project} />
+            </ScrollReveal>
           ))}
         </div>
         <div className="flex justify-center">

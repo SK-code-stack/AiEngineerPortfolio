@@ -8,6 +8,7 @@ export default function Navbar() {
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>("home");
 
   // Read persisted theme on first mount
   useEffect(() => {
@@ -30,6 +31,36 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Track active section via IntersectionObserver
+  useEffect(() => {
+    const sectionIds = ["about", "skills", "work", "contact"];
+    const observers: IntersectionObserver[] = [];
+
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const obs = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) setActiveSection(id);
+        },
+        { threshold: 0.3, rootMargin: "-80px 0px -30% 0px" }
+      );
+      obs.observe(el);
+      observers.push(obs);
+    });
+
+    // Mark home when scrolled near the top
+    const onScroll = () => {
+      if (window.scrollY < 200) setActiveSection("home");
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    return () => {
+      observers.forEach((o) => o.disconnect());
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
   const toggleTheme = () => {
     setTheme((prev) => {
       const next = prev === "dark" ? "light" : "dark";
@@ -39,11 +70,11 @@ export default function Navbar() {
   };
 
   const navLinks = [
-    { label: "Home", href: "/" },
-    { label: "About", href: "/#about" },
-    { label: "Skills", href: "/#skills" },
-    { label: "Work", href: "/#work" },
-    { label: "Contact", href: "/#contact" },
+    { label: "Home", href: "/", id: "home" },
+    { label: "About", href: "/#about", id: "about" },
+    { label: "Skills", href: "/#skills", id: "skills" },
+    { label: "Work", href: "/#work", id: "work" },
+    { label: "Contact", href: "/#contact", id: "contact" },
   ];
 
   return (
@@ -71,9 +102,19 @@ export default function Navbar() {
               <a
                 key={link.label}
                 href={link.href}
-                className="font-sans text-sm font-medium text-text-dim hover:text-text transition-colors duration-200"
+                className={`font-sans text-sm font-medium transition-colors duration-200 relative ${
+                  activeSection === link.id
+                    ? "text-accent"
+                    : "text-text-dim hover:text-text"
+                }`}
               >
                 {link.label}
+                {activeSection === link.id && (
+                  <span
+                    className="absolute -bottom-1 left-0 w-full h-[2px] rounded-full bg-accent"
+                    style={{ boxShadow: "0 0 8px rgba(46,230,214,0.7)" }}
+                  />
+                )}
               </a>
             ))}
           </nav>

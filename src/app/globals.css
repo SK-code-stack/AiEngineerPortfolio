@@ -60,6 +60,22 @@ body {
   font-family: var(--font-sans), system-ui, sans-serif;
   overflow-x: hidden;
   transition: background-color 0.3s ease, color 0.3s ease;
+  /* Hide default cursor — replaced by CustomCursor component */
+  cursor: none;
+}
+
+/* Restore default cursor on touch/mobile devices */
+@media (pointer: coarse) {
+  body, a, button, [role="button"], input, textarea, select, label {
+    cursor: auto !important;
+  }
+}
+
+/* Also hide cursor on interactive elements on desktop */
+@media (pointer: fine) {
+  a, button, [role="button"], input, textarea, select, label {
+    cursor: none;
+  }
 }
 
 /* Custom Scroll Progress Bar on the right edge */

@@ -1,7 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Big_Shoulders_Display } from "next/font/google";
 import ScrollProgress from "@/components/ScrollProgress";
+import dynamic from "next/dynamic";
 import "./globals.css";
+
+const CustomCursor = dynamic(() => import("@/components/CustomCursor"), { ssr: false });
+const BackToTop = dynamic(() => import("@/components/BackToTop"), { ssr: false });
 
 const inter = Inter({
   subsets: ["latin"],
@@ -89,9 +93,11 @@ export default function RootLayout({
       <body
         className={`${inter.variable} ${jetbrains.variable} ${bigShoulders.variable} antialiased`}
       >
+        <CustomCursor />
         <ScrollProgress />
         <div className="corner-gradient-bar" aria-hidden="true" />
         {children}
+        <BackToTop />
       </body>
     </html>
   );
