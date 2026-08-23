@@ -137,7 +137,7 @@ export function ProjectCard({ project }: { project: ProjectData }) {
 
       {/* Left Visual Panel */}
       <div 
-        className={`lg:col-span-5 border-b lg:border-b-0 lg:border-r border-border bg-surface-2 min-h-[180px]  relative ${
+        className={`lg:row-span-5 border-b lg:border-b-0 lg:border-r border-border bg-surface-2 min-h-[180px]  relative ${
           project.image 
             ? "overflow-hidden" 
             : "p-8 flex items-center justify-center"
@@ -153,7 +153,7 @@ export function ProjectCard({ project }: { project: ProjectData }) {
       </div>
 
       {/* Right Info Panel */}
-      <div className="lg:col-span-7 p-8 flex flex-col justify-between">
+      <div className="lg:row-span-7 p-8 flex flex-col justify-between">
         <div>
           <span className="font-mono text-xs font-semibold uppercase tracking-wider text-accent mb-2 block">{project.tag}</span>
           <h3 className="font-display text-3xl font-extrabold text-text tracking-tight uppercase mb-4">{project.title}</h3>
