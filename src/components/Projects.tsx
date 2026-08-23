@@ -139,7 +139,7 @@ export function ProjectCard({ project, layout = "horizontal" }: { project: Proje
         <div className="w-8" />
       </div>
 
-      {/* Left Visual Panel */}
+      {/* Top Visual Panel */}
       <div 
         className={`${
           layout === "vertical"
@@ -151,7 +151,7 @@ export function ProjectCard({ project, layout = "horizontal" }: { project: Proje
             : "p-8 flex items-center justify-center"
         }`}
       >
-        <div className={project.image ? "absolute inset-0 w-full h-full" : "relative w-full max-w-[240px] h-[140px]"}>
+        <div className={project.image ? "py-10 absolute inset-0 w-full h-full" : "relative w-full max-w-[240px] h-[140px]"}>
           <ProjectDiagram
             type={project.type || "dashboard"}
             svgString={project.diagram_svg}
@@ -160,7 +160,7 @@ export function ProjectCard({ project, layout = "horizontal" }: { project: Proje
         </div>
       </div>
 
-      {/* Right Info Panel */}
+      {/* Bottom Info Panel */}
       <div className={`${
         layout === "vertical" ? "flex-grow" : "lg:col-span-7"
       } p-8 flex flex-col justify-between`}>
