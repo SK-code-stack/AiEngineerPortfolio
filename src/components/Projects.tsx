@@ -151,7 +151,7 @@ export function ProjectCard({ project, layout = "horizontal" }: { project: Proje
             : "p-8 flex items-center justify-center"
         }`}
       >
-        <div className={project.image ? "py-10 absolute inset-0 w-full h-full" : "relative w-full max-w-[240px] h-[140px]"}>
+        <div className={project.image ? " absolute inset-0 w-full h-full" : "relative w-full max-w-[240px] max-h-[140px]"}>
           <ProjectDiagram
             type={project.type || "dashboard"}
             svgString={project.diagram_svg}
