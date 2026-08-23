@@ -89,7 +89,7 @@ export function ProjectDiagram({ type, svgString, imageUrl }: { type: Project["t
 }
 
 // Single Project Card with cursor-glow
-export function ProjectCard({ project }: { project: ProjectData }) {
+export function ProjectCard({ project, layout = "horizontal" }: { project: ProjectData; layout?: "horizontal" | "vertical" }) {
   const cardRef = useRef<HTMLDivElement>(null);
 
   const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
@@ -112,7 +112,9 @@ export function ProjectCard({ project }: { project: ProjectData }) {
     <div
       ref={cardRef}
       onMouseMove={handleMouseMove}
-      className="project-card-glow relative overflow-hidden bg-surface border border-border rounded-2xl group hover:border-border-strong hover:shadow-xl transition-all duration-300 grid grid-cols-1 lg:grid-cols-12"
+      className={`project-card-glow relative overflow-hidden bg-surface border border-border rounded-2xl group hover:border-border-strong hover:shadow-xl transition-all duration-300 ${
+        layout === "vertical" ? "flex flex-col h-full" : "grid grid-cols-1 lg:grid-cols-12"
+      }`}
     >
       {/* Cursor Glow */}
       <div
@@ -123,7 +125,9 @@ export function ProjectCard({ project }: { project: ProjectData }) {
       />
 
       {/* Browser Top Bar */}
-      <div className="lg:col-span-12 h-9 bg-surface border-b border-border px-4 flex items-center justify-between">
+      <div className={`${
+        layout === "vertical" ? "w-full" : "lg:col-span-12"
+      } h-9 bg-surface border-b border-border px-4 flex items-center justify-between`}>
         <div className="flex space-x-1.5 select-none">
           <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56] opacity-75" />
           <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E] opacity-75" />
@@ -137,7 +141,11 @@ export function ProjectCard({ project }: { project: ProjectData }) {
 
       {/* Left Visual Panel */}
       <div 
-        className={`lg:row-span-5 border-b lg:border-b-0 lg:border-r border-border bg-surface-2 min-h-[180px]  relative ${
+        className={`${
+          layout === "vertical"
+            ? "w-full border-b border-border bg-surface-2 min-h-[200px] sm:min-h-[240px] relative"
+            : "lg:col-span-5 border-b lg:border-b-0 lg:border-r border-border bg-surface-2 min-h-[180px] relative"
+        } ${
           project.image 
             ? "overflow-hidden" 
             : "p-8 flex items-center justify-center"
@@ -153,7 +161,9 @@ export function ProjectCard({ project }: { project: ProjectData }) {
       </div>
 
       {/* Right Info Panel */}
-      <div className="lg:row-span-7 p-8 flex flex-col justify-between">
+      <div className={`${
+        layout === "vertical" ? "flex-grow" : "lg:col-span-7"
+      } p-8 flex flex-col justify-between`}>
         <div>
           <span className="font-mono text-xs font-semibold uppercase tracking-wider text-accent mb-2 block">{project.tag}</span>
           <h3 className="font-display text-3xl font-extrabold text-text tracking-tight uppercase mb-4">{project.title}</h3>

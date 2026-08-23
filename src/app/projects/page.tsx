@@ -83,7 +83,7 @@ export default function ProjectsPage() {
           {/* 2-Column Dense Grid */}
           <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
             {filteredProjects.map((project) => (
-              <ProjectCard key={project.id} project={project} />
+              <ProjectCard key={project.id} project={project} layout="vertical" />
             ))}
           </div>
 
