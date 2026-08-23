@@ -17,7 +17,7 @@ export function ProjectDiagram({ type, svgString, imageUrl }: { type: Project["t
           alt="Project preview"
           fill
           // sizes="(max-width: 1024px) 100vw, 400px"
-          className="object-contain rounded-xl"
+          className="object-cover w-full h-full rounded-xl"
           unoptimized
         />
       </div>
@@ -136,8 +136,14 @@ export function ProjectCard({ project }: { project: ProjectData }) {
       </div>
 
       {/* Left Visual Panel */}
-      <div className="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-border bg-surface-2 p-8 flex items-center justify-center min-h-[180px]">
-        <div className={`relative flex items-center justify-center ${project.image ? "w-full h-[180px]" : "w-full max-w-[240px] h-[140px]"}`}>
+      <div 
+        className={`lg:col-span-5 border-b lg:border-b-0 lg:border-r border-border bg-surface-2 min-h-[180px]  relative ${
+          project.image 
+            ? "overflow-hidden" 
+            : "p-8 flex items-center justify-center"
+        }`}
+      >
+        <div className={project.image ? "absolute inset-0 w-full h-full" : "relative w-full max-w-[240px] h-[140px]"}>
           <ProjectDiagram
             type={project.type || "dashboard"}
             svgString={project.diagram_svg}

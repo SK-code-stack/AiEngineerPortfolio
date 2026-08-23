@@ -25,33 +25,44 @@ const INITIAL_MESSAGES: Message[] = [
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://127.0.0.1:8000/api/v1';
 
+const CONTACT_EMAIL = "salmankhan.cw@gmail.com";
+const EMAIL_SUFFIX = `\n\nFeel free to reach out to Salman at ${CONTACT_EMAIL}.`;
+
 function getBotReply(input: string): string {
   const lower = input.toLowerCase();
 
   if (/project|work|webease|documind|shopit|portfolio/i.test(lower)) {
-    return "Salman has built 3 live projects: WebEase (utility platform), DocuMind Backend (RAG-powered PDF API), and Shopit (full e-commerce). Scroll to the Work section to explore them! 🚀";
+    return "Salman has built 3 live projects: WebEase, DocuMind Backend, and Shopit. Scroll to the Work section to explore them! 🚀" + EMAIL_SUFFIX;
   }
   if (/stack|tech|language|framework|use|built with/i.test(lower)) {
-    return "Salman's core stack is React.js + Django + Tailwind on the front/backend, and PyTorch + Transformers + ChromaDB for ML. He also uses FastAPI, PostgreSQL, MongoDB, and Node.js. 🛠️";
+    return "Salman's core stack is React.js + Django + Tailwind, and PyTorch + Transformers + ChromaDB for ML." + EMAIL_SUFFIX;
   }
   if (/contact|hire|reach|email|freelance|project request|work together/i.test(lower)) {
-    return "Ready to collaborate? Scroll down to the Contact section or click 'Let's Talk' in the navbar to send a message directly! 📩";
+    return "Ready to collaborate? Scroll down to the Contact section or email Salman directly!" + EMAIL_SUFFIX;
   }
   if (/about|who|background|location|where/i.test(lower)) {
-    return "Salman is a Full-Stack Developer & ML Engineer based in Lahore, Pakistan 🇵🇰. He's pursuing a BS in IT and builds intelligent systems from architecture to production.";
+    return "Salman is a Full-Stack Developer & ML Engineer based in Lahore, Pakistan 🇵🇰, building intelligent systems." + EMAIL_SUFFIX;
   }
   if (/skill|know|experience|capable|frontend|backend|machine learning|ml|ai/i.test(lower)) {
-    return "Salman specializes in React, Next.js, Django, FastAPI, PyTorch, RAG pipelines, and vector databases. Check the Skills section for the full breakdown! 💡";
+    return "Salman specializes in React, Next.js, Django, FastAPI, PyTorch, and RAG pipelines." + EMAIL_SUFFIX;
   }
   if (/hello|hi|hey|sup|greet/i.test(lower)) {
-    return "Hey there! 👋 I'm Salman's virtual assistant. Ask me anything about his work, skills, or how to get in touch!";
+    return "Hey there! 👋 I'm Salman's virtual assistant. Ask me anything about his work or skills!" + EMAIL_SUFFIX;
   }
   if (/resume|cv|download/i.test(lower)) {
-    return "You can download Salman's résumé via the 'Download Résumé' button in the hero section at the top of the page. 📄";
+    return "You can download Salman's résumé via the 'Download Résumé' button in the hero section at the top of the page. 📄" + EMAIL_SUFFIX;
   }
 
-  return "That's a great question! I'm a demo assistant, so I'm best at answering questions about Salman's projects, tech stack, or how to hire him. Try one of those! 😊";
+  return "I'm best at answering questions about Salman's projects, tech stack, or how to hire him." + EMAIL_SUFFIX;
 }
+
+const LOADING_STAGES = [
+  "Understanding query...",
+  "Analyzing request...",
+  "Retrieving context...",
+  "Creating response...",
+  "Finalizing answer..."
+];
 
 export default function ChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
@@ -59,6 +70,18 @@ export default function ChatWidget() {
   const [input, setInput] = useState("");
   const [nextId, setNextId] = useState(1);
   const [isGenerating, setIsGenerating] = useState(false);
+  const [currentStageIdx, setCurrentStageIdx] = useState(0);
+
+  useEffect(() => {
+    if (!isGenerating) {
+      setCurrentStageIdx(0);
+      return;
+    }
+    const interval = setInterval(() => {
+      setCurrentStageIdx((prev) => (prev + 1) % LOADING_STAGES.length);
+    }, 1500);
+    return () => clearInterval(interval);
+  }, [isGenerating]);
 
   // Drag state
   const [pos, setPos] = useState({ x: 24, y: 24 }); // bottom-right offset
@@ -296,12 +319,15 @@ export default function ChatWidget() {
               </div>
             ))}
             {isGenerating && (
-              <div className="flex justify-start">
-                <div className="bg-surface-2 border border-border text-text rounded-2xl rounded-bl-sm px-3.5 py-2.5 max-w-[80%] flex items-center space-x-1">
+              <div className="flex flex-col items-start gap-1 max-w-[80%]">
+                <div className="bg-surface-2 border border-border text-text rounded-2xl rounded-bl-sm px-3.5 py-2.5 flex items-center space-x-1">
                   <span className="chat-dot w-1.5 h-1.5 bg-accent rounded-full animate-bounce" style={{ animationDelay: "0ms" }} />
                   <span className="chat-dot w-1.5 h-1.5 bg-accent rounded-full animate-bounce" style={{ animationDelay: "150ms" }} />
                   <span className="chat-dot w-1.5 h-1.5 bg-accent rounded-full animate-bounce" style={{ animationDelay: "300ms" }} />
                 </div>
+                <span className="text-[10px] text-text-dim/80 pl-1 font-mono italic animate-pulse">
+                  {LOADING_STAGES[currentStageIdx]}
+                </span>
               </div>
             )}
             <div ref={messagesEndRef} />
