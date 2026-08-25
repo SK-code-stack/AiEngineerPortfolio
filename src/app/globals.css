@@ -41,11 +41,12 @@
   }
 }
 
-/* Prevent white flash before canvas loads */
+/* Hide default browser scrollbar */
 html {
-  background-color: #0A0A0B;
   scrollbar-width: none;
+  /* Firefox */
   -ms-overflow-style: none;
+  /* IE and Edge */
 }
 
 html::-webkit-scrollbar {
@@ -55,20 +56,12 @@ html::-webkit-scrollbar {
 
 body {
   color: var(--text);
-  background-color: transparent;
+  background-color: var(--bg);
   font-family: var(--font-sans), system-ui, sans-serif;
   overflow-x: hidden;
-  transition: color 0.3s ease;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  /* Hide default cursor — replaced by CustomCursor component */
   cursor: none;
-}
-
-/* Three.js canvas always sits behind everything */
-canvas[aria-hidden="true"] {
-  position: fixed !important;
-  top: 0 !important;
-  left: 0 !important;
-  z-index: 0 !important;
-  pointer-events: none !important;
 }
 
 /* Restore default cursor on touch/mobile devices */

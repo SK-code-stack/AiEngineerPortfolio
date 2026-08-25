@@ -48,8 +48,8 @@ const services: Service[] = [
       "Kotlin Android native apps",
       "REST & GraphQL APIs",
     ],
-    gradient: "from-[#7A2FD8]/20 via-[#7A2FD8]/5 to-transparent",
-    accentColor: "#7A2FD8",
+    gradient: "from-[#2EE6D6]/20 via-[#2EE6D6]/5 to-transparent",
+    accentColor: "#2EE6D6",
   },
   {
     id: "llm-systems",
@@ -65,8 +65,8 @@ const services: Service[] = [
       "Evaluation & safety pipelines",
       "Streaming API integrations",
     ],
-    gradient: "from-[#FF6B35]/20 via-[#FF6B35]/5 to-transparent",
-    accentColor: "#FF6B35",
+    gradient: "from-[#2EE6D6]/20 via-[#2EE6D6]/5 to-transparent",
+    accentColor: "#2EE6D6",
   },
 ];
 
@@ -310,7 +310,7 @@ export default function Services() {
   }, []);
 
   return (
-    <section id="services" className="relative py-28 w-full border-t border-border overflow-hidden">
+    <section id="services" className="relative py-28 w-full bg-bg border-t border-border overflow-hidden">
       {mounted && (
         <div className="absolute inset-0 pointer-events-none -z-0" aria-hidden="true">
           <div className="absolute top-0 left-1/4 w-[30rem] h-[30rem] rounded-full bg-accent/5 blur-[100px]" />
