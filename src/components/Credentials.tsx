@@ -77,7 +77,7 @@ export default function Credentials() {
 
 
   return (
-    <section id="credentials" className="py-24 w-full bg-bg border-t border-border">
+    <section id="credentials" className="py-24 w-full border-t border-border">
       <div className="max-w-[1280px] mx-auto px-6 w-full">
         {/* Section Label */}
         <div className="mb-4">

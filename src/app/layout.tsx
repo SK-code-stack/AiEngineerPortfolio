@@ -6,6 +6,7 @@ import "./globals.css";
 
 const CustomCursor = dynamic(() => import("@/components/CustomCursor"), { ssr: false });
 const BackToTop = dynamic(() => import("@/components/BackToTop"), { ssr: false });
+const ThreeBackground = dynamic(() => import("@/components/ThreeBackground"), { ssr: false });
 
 const inter = Inter({
   subsets: ["latin"],
@@ -95,8 +96,11 @@ export default function RootLayout({
       >
         <CustomCursor />
         <ScrollProgress />
+        <ThreeBackground />
         <div className="corner-gradient-bar" aria-hidden="true" />
-        {children}
+        <div style={{ position: "relative", zIndex: 1 }}>
+          {children}
+        </div>
         <BackToTop />
       </body>
     </html>

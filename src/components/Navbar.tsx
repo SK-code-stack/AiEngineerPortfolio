@@ -33,7 +33,7 @@ export default function Navbar() {
 
   // Track active section via IntersectionObserver
   useEffect(() => {
-    const sectionIds = ["about", "skills", "work", "contact"];
+    const sectionIds = ["about", "skills", "services", "work", "contact"];
     const observers: IntersectionObserver[] = [];
 
     sectionIds.forEach((id) => {
@@ -73,6 +73,7 @@ export default function Navbar() {
     { label: "Home", href: "/", id: "home" },
     { label: "About", href: "/#about", id: "about" },
     { label: "Skills", href: "/#skills", id: "skills" },
+    { label: "Services", href: "/#services", id: "services" },
     { label: "Work", href: "/#work", id: "work" },
     { label: "Contact", href: "/#contact", id: "contact" },
   ];

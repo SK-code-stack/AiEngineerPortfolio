@@ -57,7 +57,7 @@ export default function Skills() {
 
 
   return (
-    <section id="skills" className="py-24 w-full bg-bg border-t border-border">
+    <section id="skills" className="py-24 w-full border-t border-border">
       <div className="max-w-[1280px] mx-auto px-6 w-full">
         {/* Section Label */}
         <ScrollReveal direction="up" delay={0}>

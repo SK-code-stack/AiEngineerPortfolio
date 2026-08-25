@@ -6,6 +6,14 @@ import About from "@/components/About";
 import Skills from "@/components/Skills";
 import Projects from "@/components/Projects";
 
+// Lazy-load Services section
+const Services = dynamic(() => import("@/components/Services"), {
+  ssr: true,
+  loading: () => (
+    <div className="py-28 w-full bg-bg border-t border-border" aria-hidden="true" />
+  ),
+});
+
 // Lazy-load below-the-fold sections — defers JS parse/hydration until needed
 const Credentials = dynamic(() => import("@/components/Credentials"), {
   ssr: true,
@@ -39,6 +47,7 @@ export default function Home() {
         <Marquee />
         <About />
         <Skills />
+        <Services />
         <Projects />
         <Credentials />
         <Contact />
