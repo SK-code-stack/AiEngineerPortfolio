@@ -107,7 +107,8 @@ export function ProjectCard({ project, layout = "horizontal" }: { project: Proje
   };
 
   const projectUrl = project.browser_url_label || project.slug || "";
-  const projectLink = project.source_url || project.live_url || "#";
+  const liveUrl = project.live_url?.trim() || "";
+  const projectLink = project.source_url || liveUrl || "#";
 
   return (
     <div
@@ -178,19 +179,37 @@ export function ProjectCard({ project, layout = "horizontal" }: { project: Proje
               </span>
             ))}
           </div>
-          {projectLink !== "#" ? (
-            <a
-              href={projectLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-mono text-xs sm:text-sm font-semibold text-text hover:text-accent flex items-center transition-colors duration-200"
-            >
-              <span>{project.source_url ? "View source" : "View live"}</span>
-              <span className="ml-1 transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
-            </a>
-          ) : (
-            <span className="font-mono text-xs text-text-dim">Internal project</span>
-          )}
+          <div className="flex items-center justify-between gap-4">
+            {projectLink !== "#" ? (
+              <a
+                href={projectLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono text-xs sm:text-sm font-semibold text-text hover:text-accent flex items-center transition-colors duration-200"
+              >
+                <span>{project.source_url ? "View source" : "View live"}</span>
+                <span className="ml-1 transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
+              </a>
+            ) : (
+              <span className="font-mono text-xs text-text-dim">Internal project</span>
+            )}
+            {liveUrl && (
+              <a
+                href={liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={`Visit live site: ${liveUrl}`}
+                aria-label={`Visit live site for ${project.title}`}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/40 hover:bg-emerald-500/20 hover:border-emerald-500/70 transition-all duration-200"
+              >
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.9)]" />
+                </span>
+                <span className="font-mono text-xs font-semibold text-emerald-500">Live</span>
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </div>

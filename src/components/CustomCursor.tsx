@@ -77,39 +77,50 @@ export default function CustomCursor() {
       <div
         ref={outerRef}
         aria-hidden="true"
-        className="pointer-events-none fixed top-0 left-0 z-[9999] will-change-transform"
+        className="pointer-events-none fixed top-0 left-0 z-[9999] will-change-transform w-10 h-10 flex items-center justify-center"
         style={{
-          width: hovering ? "48px" : "40px",
-          height: hovering ? "48px" : "40px",
-          marginTop: hovering ? "-4px" : "0",
-          marginLeft: hovering ? "-4px" : "0",
-          borderRadius: "50%",
-          border: `1.5px solid rgba(46, 230, 214, ${hovering ? 0.9 : 0.55})`,
-          boxShadow: hovering
-            ? "0 0 18px rgba(46,230,214,0.45), 0 0 40px rgba(46,230,214,0.15)"
-            : "0 0 10px rgba(46,230,214,0.2)",
           opacity: visible ? 1 : 0,
-          transition: "width 0.25s ease, height 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.3s ease",
-          scale: clicking ? "0.8" : "1",
+          transition: "opacity 0.3s ease",
         }}
-      />
+      >
+        <div
+          style={{
+            width: hovering ? "48px" : "40px",
+            height: hovering ? "48px" : "40px",
+            flexShrink: 0,
+            borderRadius: "50%",
+            border: `1.5px solid rgba(46, 230, 214, ${hovering ? 0.9 : 0.55})`,
+            boxShadow: hovering
+              ? "0 0 18px rgba(46,230,214,0.45), 0 0 40px rgba(46,230,214,0.15)"
+              : "0 0 10px rgba(46,230,214,0.2)",
+            transform: clicking ? "scale(0.8)" : "scale(1)",
+            transition: "width 0.25s ease, height 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.15s ease",
+          }}
+        />
+      </div>
 
       {/* Inner dot — snaps instantly */}
       <div
         ref={innerRef}
         aria-hidden="true"
-        className="pointer-events-none fixed top-0 left-0 z-[9999] will-change-transform"
+        className="pointer-events-none fixed top-0 left-0 z-[9999] will-change-transform w-2 h-2 flex items-center justify-center"
         style={{
-          width: "8px",
-          height: "8px",
-          borderRadius: "50%",
-          background: "rgba(46, 230, 214, 0.95)",
-          boxShadow: "0 0 8px rgba(46,230,214,0.8), 0 0 20px rgba(46,230,214,0.4)",
           opacity: visible ? 1 : 0,
           transition: "opacity 0.3s ease",
-          scale: clicking ? "1.5" : hovering ? "0.5" : "1",
         }}
-      />
+      >
+        <div
+          style={{
+            width: "8px",
+            height: "8px",
+            borderRadius: "50%",
+            background: "rgba(46, 230, 214, 0.95)",
+            boxShadow: "0 0 8px rgba(46,230,214,0.8), 0 0 20px rgba(46,230,214,0.4)",
+            transform: clicking ? "scale(1.5)" : hovering ? "scale(0.5)" : "scale(1)",
+            transition: "transform 0.15s ease",
+          }}
+        />
+      </div>
     </>
   );
 }
